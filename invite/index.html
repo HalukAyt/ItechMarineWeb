@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iTech Marine - Tekneye Katıl</title>
+    <style>
+        body { background-color: #000; color: #FFF; font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; text-align: center; }
+        .container { max-width: 400px; padding: 20px; }
+        .spinner { border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid #30D158; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="spinner"></div>
+        <h2>iTech Marine</h2>
+        <p>Kaptan'ın teknesine yönlendiriliyorsunuz...</p>
+    </div>
+
+    <script>
+        window.onload = function() {
+            // 1. URL'deki token'ı yakala
+            var urlParams = new URLSearchParams(window.location.search);
+            var token = urlParams.get('token');
+            
+            // Eğer token yoksa işlem yapma
+            if(!token) {
+                document.body.innerHTML = "<h2>Geçersiz Davet Linki</h2>";
+                return;
+            }
+
+            // 2. Uygulamanın gizli anahtarı (Bunu dener)
+            var appScheme = "itechmarineapp://invite?token=" + token;
+
+            // 3. Mağaza Linkleri (Şimdilik örnek, ileride gerçeğiyle değiştireceksin)
+            var iosStoreLink = "https://apps.apple.com/app/id-ornek-itech";
+            var androidStoreLink = "https://play.google.com/store/apps/details?id=com.halukayt.ItechMarineApp";
+
+            // 4. Telefonun işletim sistemini bul
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+            // ÖNCE UYGULAMAYI AÇMAYI DENE
+            window.location.href = appScheme;
+
+            // UYGULAMA AÇILMAZSA (Yüklü Değilse), 2 SANİYE SONRA MAĞAZAYA AT
+            setTimeout(function() {
+                if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                    // iOS Cihaz -> App Store
+                    window.location.href = iosStoreLink;
+                } else if (/android/i.test(userAgent)) {
+                    // Android Cihaz -> Google Play
+                    window.location.href = androidStoreLink;
+                } else {
+                    // Bilgisayardan girildiyse
+                    document.body.innerHTML = "<h2>Lütfen bu linki telefonunuzdan açın.</h2><p>Veya uygulamayı mobil cihazınıza indirin.</p>";
+                }
+            }, 2000); // 2000 milisaniye (2 saniye) bekler
+        };
+    </script>
+</body>
+</html>
